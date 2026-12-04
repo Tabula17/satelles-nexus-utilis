@@ -2,7 +2,7 @@
 
 namespace Tabula17\Satelles\Utilis\Connector\Database;
 
-use Tabula17\Satelles\Utilis\Exception\ExceptionDefinitions;
+use Tabula17\Satelles\Utilis\Exception\NexusExceptionDefinitions;
 use Tabula17\Satelles\Utilis\Exception\InvalidArgumentException;
 
 enum DriversEnum: string
@@ -24,7 +24,7 @@ enum DriversEnum: string
             'pgsql', 'postgres', 'postgresql' => self::PGSQL,
             'sqlite' => self::SQLITE,
             'oracle', 'oci', 'oci8' => self::ORACLE,
-            default => throw new InvalidArgumentException(sprintf(ExceptionDefinitions::DATABASE_DRIVER_NOT_SUPPORTED->value, $value))
+            default => throw new InvalidArgumentException(sprintf(NexusExceptionDefinitions::DATABASE_DRIVER_NOT_SUPPORTED->value, $value))
         };
     }
 

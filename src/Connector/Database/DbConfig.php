@@ -5,7 +5,7 @@ namespace Tabula17\Satelles\Utilis\Connector\Database;
 use mysqli;
 use PDO;
 use SQLite3;
-use Tabula17\Satelles\Utilis\Exception\ExceptionDefinitions;
+use Tabula17\Satelles\Utilis\Exception\NexusExceptionDefinitions;
 use Tabula17\Satelles\Utilis\Exception\InvalidArgumentException;
 use Tabula17\Satelles\Utilis\Config\ConnectionConfig;
 
@@ -275,7 +275,7 @@ class DbConfig extends ConnectionConfig
     {
         if ($this->usePdo) {
             if (!$this->driver->supportPdo()) {
-                throw new InvalidArgumentException(sprintf(ExceptionDefinitions::DATABASE_DRIVER_NOT_SUPPORTED->value, $this->driver->value));
+                throw new InvalidArgumentException(sprintf(NexusExceptionDefinitions::DATABASE_DRIVER_NOT_SUPPORTED->value, $this->driver->value));
             }
             if (!$this->pdoConnection || $asNew) {
                 $this->pdoConnection = $this->getPdoConnection();
@@ -283,7 +283,7 @@ class DbConfig extends ConnectionConfig
             return $this->pdoConnection;
         }
         if (!$this->driver->supportNative()) {
-            throw new InvalidArgumentException(sprintf(ExceptionDefinitions::DATABASE_DRIVER_NOT_SUPPORTED->value, $this->driver->value));
+            throw new InvalidArgumentException(sprintf(NexusExceptionDefinitions::DATABASE_DRIVER_NOT_SUPPORTED->value, $this->driver->value));
         }
         if (!$this->nativeConnection || $asNew) {
             $this->nativeConnection = $this->getNativeConnection();

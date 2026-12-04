@@ -3,7 +3,7 @@
 namespace Tabula17\Satelles\Utilis\Config;
 
 use Swoole\Client;
-use Tabula17\Satelles\Utilis\Exception\ExceptionDefinitions;
+use Tabula17\Satelles\Utilis\Exception\NexusExceptionDefinitions;
 use Tabula17\Satelles\Utilis\Exception\InvalidArgumentException;
 
 class ConnectionConfig extends AbstractDescriptor

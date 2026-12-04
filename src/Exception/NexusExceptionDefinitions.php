@@ -2,7 +2,7 @@
 
 namespace Tabula17\Satelles\Utilis\Exception;
 
-enum ExceptionDefinitions: string
+enum NexusExceptionDefinitions: string
 {
     case POOL_SIZE_GREATER_THAN_ZERO = 'El tamaño del pool debe ser mayor que cero ';
     case POOL_NOT_FOUND = 'No se encontró el pool de conexiones "%s"';

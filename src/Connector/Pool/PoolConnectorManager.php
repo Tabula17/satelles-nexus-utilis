@@ -4,10 +4,8 @@ namespace Tabula17\Satelles\Utilis\Connector\Pool;
 
 use Psr\Log\LoggerInterface;
 use Swoole\ConnectionPool;
-use Swoole\Coroutine;
-use Swoole\Database\PDOProxy;
 use Tabula17\Satelles\Utilis\Connector\ConnectionPoolInterface;
-use Tabula17\Satelles\Utilis\Exception\ExceptionDefinitions;
+use Tabula17\Satelles\Utilis\Exception\NexusExceptionDefinitions;
 use Tabula17\Satelles\Utilis\Exception\InvalidArgumentException;
 use Tabula17\Satelles\Utilis\Collection\ConnectionCollection;
 use Tabula17\Satelles\Utilis\Config\ConnectionConfig;
@@ -42,8 +40,8 @@ class PoolConnectorManager implements ConnectionPoolInterface
                 $poolSize = $config->maxConnections;
             }
             if ($poolSize <= 0) {
-                $this->logger?->error(ExceptionDefinitions::POOL_SIZE_GREATER_THAN_ZERO->value, $config->toArray());
-                throw new InvalidArgumentException(ExceptionDefinitions::POOL_SIZE_GREATER_THAN_ZERO->value);
+                $this->logger?->error(NexusExceptionDefinitions::POOL_SIZE_GREATER_THAN_ZERO->value, $config->toArray());
+                throw new InvalidArgumentException(NexusExceptionDefinitions::POOL_SIZE_GREATER_THAN_ZERO->value);
             }
             $this->logger?->info("Creating pool for $config->name");
             $this->logger?->debug("Connection delay: $config->dealy ms");
