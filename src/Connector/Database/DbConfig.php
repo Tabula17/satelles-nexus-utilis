@@ -328,6 +328,16 @@ class DbConfig extends ConnectionConfig
         return isset($this->nativeConnection) || isset($this->pdoConnection);
     }
 
+    /**
+     * Desacopla la conexión del objeto config para que __destruct() no la cierre.
+     * Útil cuando el config se usa como fábrica temporal para un pool.
+     */
+    public function detachConnector(): void
+    {
+        $this->pdoConnection = null;
+        $this->nativeConnection = null;
+    }
+
     public function __invoke(bool $asNew = true): mixed
     {
         return $this->getConnector($asNew);

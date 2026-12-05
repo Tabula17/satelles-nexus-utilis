@@ -179,7 +179,32 @@ class DbPool
         if ($connection === null || $connection === false) {
             throw new \RuntimeException('El conector devolvió una conexión vacía');
         }
+
+        // IMPORTANTE: DbConfig cierra el conector en __destruct(). Como esta copia
+        // es solo una fábrica temporal, hay que desacoplar la conexión antes de que
+        // salga de scope; de lo contrario se invalida el recurso (ej. sqlsrv).
+        $this->detachConnection($config);
         return $connection;
+    }
+
+    private function detachConnection(DbConfig $config): void
+    {
+        if (method_exists($config, 'detachConnector')) {
+            $config->detachConnector();
+            return;
+        }
+
+        try {
+            $ro = new \ReflectionObject($config);
+            foreach (['pdoConnection', 'nativeConnection'] as $prop) {
+                if ($ro->hasProperty($prop)) {
+                    $p = $ro->getProperty($prop);
+                    $p->setValue($config, null);
+                }
+            }
+        } catch (\Throwable) {
+            // Si no se puede desacoplar, dejamos el comportamiento anterior.
+        }
     }
 
     private function resetConnection(mixed $connection): void
